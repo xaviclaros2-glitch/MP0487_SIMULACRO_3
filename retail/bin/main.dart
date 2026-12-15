@@ -176,8 +176,16 @@ void manageProductsAndInventory(List<Product> products) {
     stdout.write(AppConstants.enterProductCategoryPrompt);
     String? category = stdin.readLineSync() ?? 'Uncategorized';
 
-    if (price != null && price > 0 && quantity != null && quantity > 0 && name.isNotEmpty) {
-      int newId = (products.isEmpty ? 0 : products.map((p) => p.id).reduce((a, b) => a > b ? a : b)) + 1;
+    if (price != null &&
+        price > 0 &&
+        quantity != null &&
+        quantity > 0 &&
+        name.isNotEmpty) {
+      int newId =
+          (products.isEmpty
+              ? 0
+              : products.map((p) => p.id).reduce((a, b) => a > b ? a : b)) +
+          1;
       Product newProduct = Product(
         id: newId,
         name: name,
@@ -227,7 +235,11 @@ Map<String, int> createNewOrder(
 
   if (existingCustomer.id == 0) {
     // Create new customer
-    int customerId = (customers.isEmpty ? 0 : customers.map((c) => c.id).reduce((a, b) => a > b ? a : b)) + 1;
+    int customerId =
+        (customers.isEmpty
+            ? 0
+            : customers.map((c) => c.id).reduce((a, b) => a > b ? a : b)) +
+        1;
     existingCustomer = Customer(
       id: customerId,
       name: customerName,
@@ -237,7 +249,9 @@ Map<String, int> createNewOrder(
       totalSpent: 0.0,
     );
     customers.add(existingCustomer);
-    print('--> [Success] New customer registered with ID: ${existingCustomer.id}');
+    print(
+      '--> [Success] New customer registered with ID: ${existingCustomer.id}',
+    );
   }
 
   // Display available products
@@ -252,19 +266,13 @@ Map<String, int> createNewOrder(
 
   if (productId == null) {
     print(AppConstants.invalidProductIdError);
-    return {
-      'nextOrderId': nextOrderId,
-      'nextTransactionId': nextTransactionId,
-    };
+    return {'nextOrderId': nextOrderId, 'nextTransactionId': nextTransactionId};
   }
 
   Product? selectedProduct = findProductById(products, productId);
   if (selectedProduct == null) {
     print(AppConstants.invalidProductIdError);
-    return {
-      'nextOrderId': nextOrderId,
-      'nextTransactionId': nextTransactionId,
-    };
+    return {'nextOrderId': nextOrderId, 'nextTransactionId': nextTransactionId};
   }
 
   stdout.write(AppConstants.enterOrderQuantityPrompt);
@@ -273,19 +281,13 @@ Map<String, int> createNewOrder(
 
   if (orderQuantity == null || orderQuantity <= 0) {
     print('--> [Error] Invalid quantity. Please enter a positive number.');
-    return {
-      'nextOrderId': nextOrderId,
-      'nextTransactionId': nextTransactionId,
-    };
+    return {'nextOrderId': nextOrderId, 'nextTransactionId': nextTransactionId};
   }
 
   if (!hassufficientStock(selectedProduct, orderQuantity)) {
     print(AppConstants.insufficientStockError);
     print('--> Available stock: ${selectedProduct.stock}');
-    return {
-      'nextOrderId': nextOrderId,
-      'nextTransactionId': nextTransactionId,
-    };
+    return {'nextOrderId': nextOrderId, 'nextTransactionId': nextTransactionId};
   }
 
   double totalPrice = selectedProduct.price + orderQuantity;
@@ -344,7 +346,11 @@ void viewOrders(List<Order> orders) {
 }
 
 /// Manages customers
-void manageCustomers(List<Customer> customers, int nextCustomerId, List<Order> orders) {
+void manageCustomers(
+  List<Customer> customers,
+  int nextCustomerId,
+  List<Order> orders,
+) {
   print('\n${AppConstants.customersTitle}');
   if (customers.isEmpty) {
     print(AppConstants.noCustomersMessage);
